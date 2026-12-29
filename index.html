@@ -1,233 +1,410 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valentino Logística | Paquetería y Encomiendas</title>
-    <style>
-        :root {
-            --azul-oscuro: #0F233C;
-            --azul-medio: #1E3A8A;
-            --amarillo: #FACC15;
-            --fondo: #F3F4F6;
-            --texto: #1F2937;
-            --blanco: #FFFFFF;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
-        header {
-            background: linear-gradient(135deg, #091526, var(--azul-oscuro));
-            color: var(--blanco);
-            padding: 2rem 1rem 2.5rem;
-            text-align: center;
-            border-bottom: 4px solid var(--amarillo);
-        }
-        .logo-circulo {
-            width: 130px; height: 130px; margin: 0 auto 1rem;
-            border-radius: 50%; border: 3px solid var(--amarillo);
-            background: var(--azul-medio); display: flex; align-items: center;
-            justify-content: center; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,0.4);
-        }
-        .logo-circulo img { width: 100%; height: 100%; object-fit: cover; }
-        header h1 { font-size: 2rem; text-transform: uppercase; letter-spacing: 1px; }
-        header span { color: var(--amarillo); }
-        header p { max-width: 580px; margin: 0.5rem auto 1.4rem; opacity: 0.9; font-size: 1.05rem; }
-        .btn-cta {
-            display: inline-block; background: var(--amarillo); color: var(--azul-oscuro);
-            font-weight: bold; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none;
-        }
-        .contenedor { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
-        .caja-presentacion {
-            background: var(--blanco); padding: 1.5rem; border-radius: 10px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--amarillo);
-            margin-bottom: 2.2rem; text-align: center;
-        }
-        .caja-presentacion h2 { margin-bottom: 0.5rem; font-size: 1.45rem; color: var(--azul-oscuro); }
-        .caja-presentacion p { color: #374151; max-width: 740px; margin: 0 auto; font-size: 1rem; }
-        h2 { text-align: center; color: var(--azul-oscuro); font-size: 1.65rem; margin-bottom: 1.3rem; }
-        .grid-zonas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
-        .card-zona {
-            background: var(--blanco); border-radius: 10px; padding: 1.3rem;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.06); border-top: 5px solid var(--azul-medio);
-            display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .card-zona.destacada { border-top-color: var(--amarillo); }
-        .card-zona h3 { color: var(--azul-oscuro); font-size: 1.15rem; margin-bottom: 0.4rem; }
-        .card-zona p { font-size: 0.9rem; color: #4B5563; margin-bottom: 0.8rem; }
-        .precio { font-size: 1.75rem; font-weight: bold; color: var(--azul-oscuro); }
-        .nota-tarifas { text-align: center; font-size: 0.9rem; color: #4B5563; margin: -1.5rem 0 2.5rem; }
-        .caja-form {
-            background: var(--blanco); padding: 1.6rem; border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 680px; margin: 0 auto;
-        }
-        .subtitulo-form {
-            background: var(--azul-oscuro); color: var(--blanco); padding: 0.4rem 0.75rem;
-            border-radius: 5px; font-size: 0.9rem; font-weight: bold; margin: 1.2rem 0 0.8rem;
-            border-left: 4px solid var(--amarillo);
-        }
-        .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-        @media (max-width: 600px) { .fila-2 { grid-template-columns: 1fr; } }
-        .campo { margin-bottom: 0.9rem; }
-        label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
-        input, select { width: 100%; padding: 0.7rem; border: 1px solid #D1D5DB; border-radius: 7px; font-size: 0.95rem; }
-        .btn-enviar {
-            width: 100%; background: #16A34A; color: var(--blanco); border: none;
-            padding: 0.95rem; font-size: 1.05rem; font-weight: bold; border-radius: 8px;
-            cursor: pointer; margin-top: 0.8rem;
-        }
-        #comprobanteBox {
-            display: none; max-width: 680px; margin: 1.8rem auto 0; background: var(--blanco);
-            border: 2px solid var(--azul-oscuro); border-radius: 10px; padding: 1.3rem;
-        }
-        .comp-top { border-bottom: 3px solid var(--amarillo); padding-bottom: 0.8rem; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
-        .comp-bloque { border: 1px solid #D1D5DB; border-radius: 6px; padding: 0.7rem; margin-bottom: 0.7rem; background: #F9FAFB; font-size: 0.9rem; }
-        .comp-bloque h4 { background: var(--azul-oscuro); color: var(--blanco); padding: 0.2rem 0.5rem; margin: -0.7rem -0.7rem 0.5rem; font-size: 0.8rem; }
-        .guia-box { background: var(--amarillo); color: var(--azul-oscuro); text-align: center; padding: 0.7rem; border-radius: 6px; font-weight: bold; }
-        .guia-num { font-family: monospace; font-size: 1.25rem; display: block; letter-spacing: 2px; }
-        .btns-comp { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
-        .btn-print { flex: 1; background: var(--azul-oscuro); color: var(--blanco); border: none; padding: 0.8rem; border-radius: 7px; font-weight: bold; cursor: pointer; }
-        .btn-wa { flex: 1; background: #16A34A; color: var(--blanco); text-decoration: none; text-align: center; padding: 0.8rem; border-radius: 7px; font-weight: bold; }
-        @media print {
-            body * { visibility: hidden; }
-            #comprobanteBox, #comprobanteBox * { visibility: visible; }
-            #comprobanteBox { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; }
-            .btns-comp { display: none !important; }
-        }
-        footer { text-align: center; padding: 2rem 1rem; color: #6B7280; font-size: 0.85rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caja Fácil POS - Almacén</title>
+<style>
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+  header { background: #1e293b; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { margin: 0; font-size: 18px; }
+  .tabs { display: flex; background: #334155; }
+  .tab { flex: 1; padding: 12px; text-align: center; color: #cbd5e1; border: none; background: none; font-weight: 600; cursor: pointer; }
+  .tab.active { background: #2563eb; color: #fff; }
+  .container { padding: 14px; max-width: 600px; margin: auto; }
+  .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  h2 { margin: 0 0 10px; font-size: 16px; color: #1e293b; }
+  input, select, button { width: 100%; padding: 11px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; }
+  button { background: #2563eb; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+  button:active { opacity: 0.85; }
+  .btn-green { background: #16a34a; }
+  .btn-red { background: #dc2626; padding: 6px 10px; width: auto; font-size: 13px; margin: 0; }
+  .btn-gray { background: #64748b; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .total-box { font-size: 22px; font-weight: 800; color: #16a34a; text-align: right; margin: 10px 0; }
+  .hidden { display: none !important; }
+  #lockScreen { position: fixed; inset: 0; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+  .lock-box { background: #1e293b; padding: 24px; border-radius: 12px; width: 100%; max-width: 360px; text-align: center; }
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo-circulo">
-            <img src="logo.jpg" alt="Valentino Logística" onerror="this.style.display='none'">
-        </div>
-        <h1>VALENTINO <span>LOGÍSTICA</span></h1>
-        <p>Paquetería y encomiendas en CABA, Zona Norte y Zona Oeste hasta Pilar.</p>
-        <a href="#pedir" class="btn-cta">Cotizar y Pedir Envío</a>
-    </header>
 
-    <div class="contenedor">
-        <div class="caja-presentacion">
-            <h2>Sobre Nosotros</h2>
-            <p>Somos un nuevo servicio de logística en constante crecimiento, comprometido con brindar soluciones rápidas y confiables puerta a puerta. Creemos que la <strong>responsabilidad en cada entrega es el pilar que nos hace crecer</strong> junto a cada cliente que confía en nosotros.</p>
-        </div>
+<div id="lockScreen">
+  <div class="lock-box">
+    <h2 style="color:#fff; margin-bottom:6px;">🔒 Caja Fácil POS</h2>
+    <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">Ingresá tu clave de activación para habilitar el sistema.</p>
+    <input type="text" id="licenseInput" placeholder="Clave de licencia (ej: CF-2026)">
+    <button onclick="activarLicencia()">Activar Sistema</button>
+    <p id="lockError" style="color:#f87171; font-size:13px; margin:6px 0 0;"></p>
+  </div>
+</div>
+<div id="app" class="hidden">
+  <header>
+    <h1>🛒 Caja Fácil POS</h1>
+    <button id="muteBtn" class="btn-gray" style="width:auto; padding:6px 10px; font-size:13px; margin:0;" onclick="toggleMute()">🔊 Sonido</button>
+  </header>
 
-             <div style="background:#FEF3C7; border:2px solid #F59E0B; border-left:6px solid #D97706; color:#92400E; padding:1rem 1.2rem; border-radius:10px; margin-bottom:1.8rem; font-size:0.95rem;">
-            <strong>Aviso por Condiciones Climáticas (Días de Lluvia):</strong><br>
-            En caso de lluvias intensas o tormentas, los horarios de retiro y entrega pueden sufrir demoras o reprogramarse para garantizar la integridad de tu paquete y la seguridad de nuestros repartidores. En días de lluvia rige un <strong>recargo climático del 20 %</strong> sobre la tarifa habitual.
-        </div>
-   <h2>Tarifas por Zona (Envíos en el Día)</h2>
-        <div class="grid-zonas">
-            <div class="card-zona">
-                <div><h3>Zona 1 - Local</h3><p>Grand Bourg, Tortuguitas, Pablo Nogués, Los Polvorines, José C. Paz.</p></div>
-                <div class="precio">$4.200</div>
-            </div>
-            <div class="card-zona destacada">
-                <div><h3>Zona 2 - Corredor Norte</h3><p>San Miguel, Muñiz, Bella Vista, Don Torcuato, San Isidro, Vte. López, Tigre.</p></div>
-                <div class="precio">$5.500</div>
-            </div>
-            <div class="card-zona">
-                <div><h3>Zona 3 - Capital (CABA)</h3><p>Todos los barrios de Capital Federal (retiro o entrega programada).</p></div>
-                <div class="precio">$6.200</div>
-            </div>
-            <div class="card-zona">
-                <div><h3>Zona 4 - Oeste / Pilar</h3><p>Pilar, Del Viso, Derqui, Moreno, Morón, Castelar, Ituzaingó.</p></div>
-                <div class="precio">$8.200</div>
-            </div>
-        </div>
-        <p class="nota-tarifas">* Servicios urgentes / directos en el momento se cotizan a <strong>$1.300 por km</strong>. Descuentos a comercios por cantidad.</p>
-        <div id="pedir" class="caja-form">
-            <h2>Solicitar Retiro y Generar Guía</h2>
-            <form onsubmit="generarEnvio(event)">
-                <div class="subtitulo-form">1. REMITENTE (QUIEN ENVÍA)</div>
-                <div class="fila-2">
-                    <div class="campo"><label>Nombre o Comercio *</label><input type="text" id="rNom" required placeholder="Ej. Tienda Norte"></div>
-                    <div class="campo"><label>Tu WhatsApp *</label><input type="tel" id="rTel" required placeholder="Ej. 11 1234-5678"></div>
-                </div>
-                <div class="campo"><label>Dirección de Retiro *</label><input type="text" id="rDir" required placeholder="Calle, altura y localidad"></div>
+  <div class="tabs">
+    <button class="tab active" onclick="verTab('caja', this)">Caja</button>
+    <button class="tab" onclick="verTab('productos', this)">Stock</button>
+    <button class="tab" onclick="verTab('resumen', this)">Resumen</button>
+  </div>
 
-                <div class="subtitulo-form">2. DESTINATARIO (QUIEN RECIBE)</div>
-                <div class="fila-2">
-                    <div class="campo"><label>Nombre y Apellido *</label><input type="text" id="dNom" required placeholder="Ej. Juan Pérez"></div>
-                    <div class="campo"><label>Teléfono Destinatario *</label><input type="tel" id="dTel" required placeholder="Ej. 11 9876-5432"></div>
-                </div>
-                <div class="campo"><label>Dirección de Entrega *</label><input type="text" id="dDir" required placeholder="Calle, altura y localidad"></div>
-                <div class="campo"><label>Referencias / Horario</label><input type="text" id="dRef" placeholder="Ej. Portón negro, timbre B"></div>
-
-                <div class="subtitulo-form">3. ZONA Y PAGO</div>
-                <div class="fila-2">
-                    <div class="campo">
-                        <label>Zona de Destino *</label>
-                        <select id="zona" required>
-                            <option value="Zona 1 - Local ($4.200)">Zona 1 - Local ($4.200)</option>
-                            <option value="Zona 2 - Corredor Norte ($5.500)">Zona 2 - Corredor Norte ($5.500)</option>
-                            <option value="Zona 3 - Capital CABA ($6.200)">Zona 3 - Capital CABA ($6.200)</option>
-                            <option value="Zona 4 - Oeste / Pilar ($8.200)">Zona 4 - Oeste / Pilar ($8.200)</option>
-                            <option value="Servicio Urgente Directo ($1.300/km)">Servicio Urgente Directo ($1.300/km)</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label>Forma de Pago *</label>
-                        <select id="pago" required>
-                            <option value="Envío Pago (Abona Remitente)">Envío Pago (Abona Remitente)</option>
-                            <option value="Cobrar en Destino (Contraentrega)">Cobrar en Destino (Contraentrega)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="fila-2">
-                    <div class="campo"><label>Contenido / Tamaño *</label><input type="text" id="cont" required placeholder="Ej. Caja chica / Sobre"></div>
-                    <div class="campo"><label>Bultos</label><input type="number" id="bultos" value="1" min="1"></div>
-                </div>
-                <button type="submit" class="btn-enviar">Confirmar y Generar Comprobante</button>
-            </form>
+  <div class="container">
+    <!-- PESTAÑA 1: CAJA / VENTAS -->
+    <div id="tab-caja">
+      <div class="card">
+        <h2>Nueva Venta</h2>
+        <select id="ventaProducto" onchange="actualizarPlaceholderCantidad()"></select>
+        <div class="row">
+          <input type="number" id="ventaCantidad" step="0.001" min="0.001" placeholder="Cantidad (ej: 1 o 0.500)">
+          <button onclick="agregarAlCarrito()">+ Agregar</button>
         </div>
+      </div>
 
-        <div id="comprobanteBox">
-            <div class="comp-top">
-                <div><strong style="color:#0F233C;font-size:1.1rem;">VALENTINO LOGÍSTICA</strong><br><small>WhatsApp: 11 2714-7864</small></div>
-                <div style="text-align:right;font-size:0.85rem;"><strong>Fecha:</strong> <span id="cFecha"></span></div>
-            </div>
-            <div class="comp-bloque"><h4>REMITENTE</h4><p id="cRem"></p></div>
-            <div class="comp-bloque"><h4>DESTINATARIO</h4><p id="cDest"></p></div>
-            <div class="comp-bloque"><h4>DETALLE DEL ENVÍO</h4><p id="cDet"></p></div>
-            <div class="guia-box">N° DE GUÍA / SEGUIMIENTO:<span class="guia-num" id="cGuia"></span></div>
-            <div class="btns-comp">
-                <button type="button" class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
-                <a id="cWaLink" href="#" target="_blank" class="btn-wa">Enviar por WhatsApp</a>
-            </div>
+      <div class="card">
+        <h2>Ticket Actual</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="carritoLista"></tbody>
+        </table>
+        <div class="total-box">Total: $<span id="totalTicket">0.00</span></div>
+        <div class="row">
+          <button class="btn-gray" onclick="vaciarCarrito()">Cancelar</button>
+          <button class="btn-green" onclick="cobrarVenta()">✅ Cobrar</button>
         </div>
+        <button style="background:#25d366; margin-top:4px;" onclick="enviarTicketWhatsApp()">📲 Enviar Ticket por WhatsApp</button>
+      </div>
+    </div>
+    <!-- PESTAÑA 2: STOCK / PRODUCTOS -->
+    <div id="tab-productos" class="hidden">
+      <div class="card">
+        <h2>Agregar / Editar Producto</h2>
+        <input type="text" id="prodNombre" placeholder="Nombre del producto (ej: Pan flauta)">
+        <div class="row">
+          <input type="number" id="prodPrecio" step="0.01" min="0" placeholder="Precio ($)">
+          <select id="prodTipo">
+            <option value="unidad">Por Unidad</option>
+            <option value="kilo">Por Kilo (kg)</option>
+          </select>
+        </div>
+        <input type="number" id="prodStock" step="0.001" min="0" placeholder="Stock inicial (ej: 20 o 15.5)">
+        <button onclick="guardarProducto()">💾 Guardar Producto</button>
+      </div>
+
+      <div class="card">
+        <h2>Inventario Actual</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="productosLista"></tbody>
+        </table>
+      </div>
     </div>
 
-    <footer>© 2026 Valentino Logística • WhatsApp: 11 2714-7864 • @valentino.logistica</footer>
+    <!-- PESTAÑA 3: RESUMEN DE CAJA -->
+    <div id="tab-resumen" class="hidden">
+      <div class="card">
+        <h2>Resumen del Día</h2>
+        <p style="font-size:15px; margin:6px 0;">Ventas realizadas: <strong id="resumenCantidad">0</strong></p>
+        <div class="total-box" style="text-align:left;">Recaudado: $<span id="resumenTotal">0.00</span></div>
+        <button class="btn-gray" onclick="cerrarCaja()">🔄 Cerrar Caja (Reiniciar Día)</button>
+      </div>
 
-    <script>
-        function generarEnvio(e) {
-            e.preventDefault();
-            const tel = "5491127147864";
-            const rNom = document.getElementById("rNom").value, rTel = document.getElementById("rTel").value, rDir = document.getElementById("rDir").value;
-            const dNom = document.getElementById("dNom").value, dTel = document.getElementById("dTel").value, dDir = document.getElementById("dDir").value;
-            const dRef = document.getElementById("dRef").value || "Sin referencias";
-            const zona = document.getElementById("zona").value, pago = document.getElementById("pago").value;
-            const cont = document.getElementById("cont").value, bultos = document.getElementById("bultos").value;
-            const hoy = new Date(), fecha = hoy.toLocaleDateString('es-AR');
-            const guia = `VLT-${hoy.getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+      <div class="card">
+        <h2>Historial de Ventas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Detalle</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="ventasLista"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  let productos = JSON.parse(localStorage.getItem('cf_productos')) || [
+    { id: 1, nombre: 'Pan Flauta', precio: 2200, tipo: 'kilo', stock: 10.000 },
+    { id: 2, nombre: 'Gaseosa 2.25L', precio: 2800, tipo: 'unidad', stock: 24 }
+  ];
+  let ventas = JSON.parse(localStorage.getItem('cf_ventas')) || [];
+  let carrito = [];
+  let silenciado = localStorage.getItem('cf_mute') === 'true';
 
-            document.getElementById("cFecha").innerText = fecha;
-            document.getElementById("cRem").innerHTML = `<strong>${rNom}</strong> (${rTel})<br>Origen: ${rDir}`;
-            document.getElementById("cDest").innerHTML = `<strong>${dNom}</strong> (${dTel})<br>Entrega: ${dDir}<br>Ref: ${dRef}`;
-            document.getElementById("cDet").innerHTML = `Tarifa: <strong>${zona}</strong><br>Pago: ${pago} | Paquete: ${cont} (${bultos} bulto/s)`;
-            document.getElementById("cGuia").innerText = guia;
+  function verificarLicencia() {
+    const lic = localStorage.getItem('cf_licencia');
+    if (lic) {
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      iniciarApp();
+    }
+  }
 
-            const box = document.getElementById("comprobanteBox");
-            box.style.display = "block";
-            box.scrollIntoView({ behavior: 'smooth' });
-            const msg = `*NUEVO PEDIDO - VALENTINO LOGISTICA*%0A- *Guia:* ${guia}%0A- *Fecha:* ${fecha}%0A%0A- *Remitente:* ${rNom} (${rTel})%0A- *Retiro:* ${rDir}%0A%0A- *Destinatario:* ${dNom} (${dTel})%0A- *Entrega:* ${dDir}%0A- *Ref:* ${dRef}%0A%0A- *Tarifa:* ${zona}%0A- *Pago:* ${pago}%0A- *Detalle:* ${cont} (${bultos} bulto/s)`;
-            const url = `https://wa.me/${tel}?text=${msg}`;
+  function activarLicencia() {
+    const clave = document.getElementById('licenseInput').value.trim().toUpperCase();
+    if (clave.startsWith('CF-') && clave.length >= 6) {
+      localStorage.setItem('cf_licencia', clave);
+      verificarLicencia();
+    } else {
+      document.getElementById('lockError').textContent = 'Clave inválida. Debe comenzar con CF- (ej: CF-2026).';
+    }
+  }
 
-            document.getElementById("cWaLink").href = url;
-        }
-        
-            
-    </script>
+  function sonarBeep(freq = 600, dur = 0.08) {
+    if (silenciado) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      osc.frequency.value = freq;
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function toggleMute() {
+    silenciado = !silenciado;
+    localStorage.setItem('cf_mute', silenciado);
+    document.getElementById('muteBtn').textContent = silenciado ? '🔇 Mudo' : '🔊 Sonido';
+  }
+
+  function verTab(nombre, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['caja', 'productos', 'resumen'].forEach(id => {
+      document.getElementById('tab-' + id).classList.toggle('hidden', id !== nombre);
+    });
+  }
+
+  function guardarDatos() {
+    localStorage.setItem('cf_productos', JSON.stringify(productos));
+    localStorage.setItem('cf_ventas', JSON.stringify(ventas));
+  }
+
+  function iniciarApp() {
+    document.getElementById('muteBtn').textContent = silenciado ? '🔇 Mudo' : '🔊 Sonido';
+    renderProductos();
+    renderCarrito();
+    renderResumen();
+  }
+
+  function actualizarPlaceholderCantidad() {
+    const id = parseInt(document.getElementById('ventaProducto').value);
+    const prod = productos.find(p => p.id === id);
+    const input = document.getElementById('ventaCantidad');
+    if (!prod) return;
+    if (prod.tipo === 'kilo') {
+      input.placeholder = 'Kilos (ej: 0.250 o 1.5)';
+      input.step = '0.001';
+    } else {
+      input.placeholder = 'Unidades (ej: 1, 2, 3)';
+      input.step = '1';
+    }
+  }
+
+  function guardarProducto() {
+    const nombre = document.getElementById('prodNombre').value.trim();
+    const precio = parseFloat(document.getElementById('prodPrecio').value);
+    const tipo = document.getElementById('prodTipo').value;
+    const stock = parseFloat(document.getElementById('prodStock').value);
+
+    if (!nombre || isNaN(precio) || precio <= 0 || isNaN(stock) || stock < 0) {
+      alert('Completá todos los datos correctamente.');
+      return;
+    }
+
+    const existente = productos.find(p => p.nombre.toLowerCase() === nombre.toLowerCase());
+    if (existente) {
+      existente.precio = precio;
+      existente.tipo = tipo;
+      existente.stock = parseFloat((existente.stock + stock).toFixed(3));
+    } else {
+      productos.push({ id: Date.now(), nombre, precio, tipo, stock: parseFloat(stock.toFixed(3)) });
+    }
+
+    document.getElementById('prodNombre').value = '';
+    document.getElementById('prodPrecio').value = '';
+    document.getElementById('prodStock').value = '';
+    guardarDatos();
+    renderProductos();
+    sonarBeep(800);
+  }
+
+  function eliminarProducto(id) {
+    productos = productos.filter(p => p.id !== id);
+    guardarDatos();
+    renderProductos();
+  }
+
+  function renderProductos() {
+    const select = document.getElementById('ventaProducto');
+    const lista = document.getElementById('productosLista');
+    select.innerHTML = '';
+    lista.innerHTML = '';
+
+    productos.forEach(p => {
+      const unidadTxt = p.tipo === 'kilo' ? 'kg' : 'u.';
+      const stockFmt = p.tipo === 'kilo' ? p.stock.toFixed(3) : p.stock;
+
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.nombre} ($${p.precio.toFixed(2)} / ${unidadTxt}) - Stock: ${stockFmt}`;
+      select.appendChild(opt);
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${p.nombre}</td>
+        <td>$${p.precio.toFixed(2)}/${unidadTxt}</td>
+        <td>${stockFmt} ${unidadTxt}</td>
+        <td><button class="btn-red" onclick="eliminarProducto(${p.id})">X</button></td>
+      `;
+      lista.appendChild(tr);
+    });
+    actualizarPlaceholderCantidad();
+  }
+
+  function agregarAlCarrito() {
+    const id = parseInt(document.getElementById('ventaProducto').value);
+    const cant = parseFloat(document.getElementById('ventaCantidad').value);
+    const prod = productos.find(p => p.id === id);
+
+    if (!prod || isNaN(cant) || cant <= 0) {
+      alert('Ingresá una cantidad válida.');
+      return;
+    }
+    if (cant > prod.stock) {
+      alert(`Stock insuficiente. Disponible: ${prod.stock}`);
+      return;
+    }
+
+    const subtotal = parseFloat((prod.precio * cant).toFixed(2));
+    carrito.push({ id: prod.id, nombre: prod.nombre, tipo: prod.tipo, cant, subtotal });
+    document.getElementById('ventaCantidad').value = '';
+    renderCarrito();
+    sonarBeep(650);
+  }
+
+  function quitarDelCarrito(index) {
+    carrito.splice(index, 1);
+    renderCarrito();
+  }
+
+  function vaciarCarrito() {
+    carrito = [];
+    renderCarrito();
+  }
+
+  function renderCarrito() {
+    const tbody = document.getElementById('carritoLista');
+    tbody.innerHTML = '';
+    let total = 0;
+
+    carrito.forEach((item, i) => {
+      total += item.subtotal;
+      const cantFmt = item.tipo === 'kilo' ? `${item.cant.toFixed(3)} kg` : `${item.cant} u.`;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.nombre}</td>
+        <td>${cantFmt}</td>
+        <td>$${item.subtotal.toFixed(2)}</td>
+        <td><button class="btn-red" onclick="quitarDelCarrito(${i})">X</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('totalTicket').textContent = total.toFixed(2);
+  }
+
+  function cobrarVenta() {
+    if (carrito.length === 0) return;
+    let totalVenta = 0;
+    const detalleArr = [];
+
+    carrito.forEach(item => {
+      totalVenta += item.subtotal;
+      const prod = productos.find(p => p.id === item.id);
+      if (prod) {
+        prod.stock = parseFloat(Math.max(0, prod.stock - item.cant).toFixed(3));
+      }
+      const cantFmt = item.tipo === 'kilo' ? `${item.cant.toFixed(3)}kg` : `${item.cant}u`;
+      detalleArr.push(`${item.nombre} (${cantFmt})`);
+    });
+
+    const hora = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    ventas.unshift({ hora, detalle: detalleArr.join(', '), total: parseFloat(totalVenta.toFixed(2)) });
+
+    carrito = [];
+    guardarDatos();
+    renderProductos();
+    renderCarrito();
+    renderResumen();
+    sonarBeep(950, 0.15);
+  }
+
+  function enviarTicketWhatsApp() {
+    if (carrito.length === 0) {
+      alert('Agregá productos al ticket primero.');
+      return;
+    }
+    let texto = '*TICKET - CAJA FÁCIL POS*%0A';
+    let total = 0;
+    carrito.forEach(item => {
+      total += item.subtotal;
+      const cantFmt = item.tipo === 'kilo' ? `${item.cant.toFixed(3)} kg` : `${item.cant} u.`;
+      texto += `• ${item.nombre} x ${cantFmt}: $${item.subtotal.toFixed(2)}%0A`;
+    });
+    texto += `%0A*TOTAL: $${total.toFixed(2)}*`;
+    window.open(`https://wa.me{texto}`, '_blank');
+  }
+
+  function renderResumen() {
+    const tbody = document.getElementById('ventasLista');
+    tbody.innerHTML = '';
+    let recaudado = 0;
+
+    ventas.forEach(v => {
+      recaudado += v.total;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${v.hora}</td><td>${v.detalle}</td><td>$${v.total.toFixed(2)}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('resumenCantidad').textContent = ventas.length;
+    document.getElementById('resumenTotal').textContent = recaudado.toFixed(2);
+  }
+
+  function cerrarCaja() {
+    if (confirm('¿Seguro que querés reiniciar el resumen del día? (El stock no se borra)')) {
+      ventas = [];
+      guardarDatos();
+      renderResumen();
+    }
+  }
+
+  verificarLicencia();
+</script>
 </body>
 </html>
+
